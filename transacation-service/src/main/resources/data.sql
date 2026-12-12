@@ -1,0 +1,15 @@
+INSERT INTO accounts (account_number, customer_name, account_type, opening_balance) VALUES
+                                                                                        ('10010001', 'Min Yoongi', 'SAVINGS', 5000000.00),
+                                                                                        ('10010002', 'Park Jimin', 'CURRENT', 12000000.00);
+
+INSERT INTO transactions (reference_no, account_id, transaction_type, category, description, amount, status, transaction_date) VALUES
+                                                                                                                                   ('TRX001', 1, 'CREDIT', 'SALARY', 'Gaji Bulanan', 15000000.00, 'SUCCESS', '2026-12-01 08:30:00'),
+                                                                                                                                   ('TRX002', 1, 'DEBIT', 'QRIS', 'Beli Kopi', 45000.00, 'SUCCESS', '2026-12-02 10:15:00'),
+                                                                                                                                   ('TRX003', 1, 'DEBIT', 'TRANSFER', 'Transfer ke Rekening Lain', 2500000.00, 'SUCCESS', '2026-12-03 14:20:00'),
+                                                                                                                                   ('TRX004', 1, 'DEBIT', 'UTILITY', 'Bayar Listrik', 650000.00, 'SUCCESS', '2026-12-04 09:05:00'),
+                                                                                                                                   ('TRX005', 1, 'CREDIT', 'TRANSFER', 'Refund Belanja', 320000.00, 'SUCCESS', '2026-12-05 16:40:00'),
+                                                                                                                                   ('TRX006', 1, 'DEBIT', 'EWALLET', 'Top Up E-Wallet', 500000.00, 'FAILED', '2026-12-06 11:00:00'),
+                                                                                                                                   ('TRX007', 1, 'DEBIT', 'EWALLET', 'Top Up E-Wallet', 500000.00, 'SUCCESS', '2026-12-07 11:05:00'),
+                                                                                                                                   ('TRX008', 1, 'DEBIT', 'QRIS', 'Belanja Bulanan', 875000.00, 'SUCCESS', '2026-12-08 19:10:00'),
+                                                                                                                                   ('TRX009', 2, 'CREDIT', 'INVOICE', 'Pembayaran Klien', 25000000.00, 'SUCCESS', '2026-12-02 13:00:00'),
+                                                                                                                                   ('TRX010', 2, 'DEBIT', 'PAYROLL', 'Bayar Vendor', 7500000.00, 'SUCCESS', '2026-12-05 15:30:00');

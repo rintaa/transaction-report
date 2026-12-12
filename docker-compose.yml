@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: transaction-report-postgres
+    environment:
+      POSTGRES_DB: transaction_report_db
+      POSTGRES_USER: trx_user
+      POSTGRES_PASSWORD: trx_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trx_user -d transaction_report_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  transaction-service:
+    build: ./transacation-service
+    container_name: transaction-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/transaction_report_db
+      SPRING_DATASOURCE_USERNAME: trx_user
+      SPRING_DATASOURCE_PASSWORD: trx_password
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  report-service:
+    build: ./report-service
+    container_name: report-service
+    ports:
+      - "8082:8082"
+    environment:
+      TRANSACTION_SERVICE_URL: http://transaction-service:8081
+    depends_on:
+      - transaction-service
+
+volumes:
+  pgdata:
